@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="page.title">NES Mario Emulator (HTML)</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="head">
+      <h1 data-i18n="head.title">NES Emulator - Mario</h1>
+      <p data-i18n="head.desc">本地 HTML 版 NES 模拟器。ROM 不内置，请加载你合法持有的 .nes 文件。</p>
+    </header>
+
+    <section class="controls">
+      <label class="file-picker" for="romInput" data-i18n="controls.loadRom">加载 ROM (.nes)</label>
+      <input id="romInput" type="file" accept=".nes" />
+
+      <button id="runBtn" type="button" disabled data-i18n="controls.run">运行</button>
+      <button id="pauseBtn" type="button" disabled data-i18n="controls.pause">暂停</button>
+      <button id="resetBtn" type="button" disabled data-i18n="controls.reset">重置</button>
+    </section>
+
+    <section class="screen-wrap">
+      <canvas id="screen" width="256" height="240" aria-label="NES Screen" data-i18n="screen.ariaLabel" data-i18n-attr="aria-label"></canvas>
+      <div id="status" class="status" data-i18n="status.waiting">等待加载 ROM...</div>
+    </section>
+
+    <section class="help">
+      <h2 data-i18n="help.title">键位</h2>
+      <ul>
+        <li data-i18n="help.p1">玩家1: 方向键 + K(B)/L(A) + Shift(Select)/Enter(Start)</li>
+        <li data-i18n="help.p2">玩家2: W/A/S/D + G(B)/H(A) + U(Select)/I(Start)</li>
+        <li data-i18n="help.pause">全局: P 暂停/继续</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/jsnes@1.2.1/dist/jsnes.min.js"></script>
+  <script src="./plugins/i18n-zh-plugin.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
